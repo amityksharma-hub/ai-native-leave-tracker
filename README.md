@@ -102,6 +102,11 @@ npm test --prefix src/LeaveTracker.Web -- --watch=false
 
 Each step produced a document that was reviewed before the next one started.
 
+![AI-native SDLC flow: user stories, /init, constitution, specify, clarify, plan, tasks, analyze, implement](docs/images/skill-flow.png)
+
+The dashed steps ran as commands in a first version of this project; their results were carried into this
+build.
+
 | Step | Output |
 |---|---|
 | User stories | [docs/](docs) |
