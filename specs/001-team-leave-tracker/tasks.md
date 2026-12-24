@@ -72,12 +72,12 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 **Independent test**: approval tests pass on data built by TestData.
 
-- [ ] T043 [P] [US2] Approval rule tests in Tests/Unit/ApprovalServiceTests.cs
-- [ ] T044 [P] [US2] API tests in Tests/Integration/ApprovalsApiTests.cs
-- [ ] T045 [US2] Run tests and confirm Tests/ fails for the right reasons
-- [ ] T046 [P] [US2] DTOs in API/Contracts (data-model.md `LeaveRequest.ManagerComment`)
-- [ ] T047 [US2] ApprovalService in API/Services/ApprovalService.cs (guards, re-check, team count; data-model.md `LeaveRequest.DecidedAt`)
-- [ ] T048 [US2] ManagersController and approve/reject actions in API/Controllers; register service
+- [X] T043 [P] [US2] Approval rule tests in Tests/Unit/ApprovalServiceTests.cs
+- [X] T044 [P] [US2] API tests in Tests/Integration/ApprovalsApiTests.cs
+- [X] T045 [US2] Run tests and confirm Tests/ fails for the right reasons
+- [X] T046 [P] [US2] DTOs in API/Contracts (data-model.md `LeaveRequest.ManagerComment`)
+- [X] T047 [US2] ApprovalService in API/Services/ApprovalService.cs (guards, re-check, team count; data-model.md `LeaveRequest.DecidedAt`)
+- [X] T048 [US2] ManagersController and approve/reject actions in API/Controllers; register service
 
 ## Phase 6: Approvals page (US2)
 

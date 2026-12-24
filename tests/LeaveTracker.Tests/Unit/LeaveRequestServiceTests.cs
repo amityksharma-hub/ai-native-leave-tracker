@@ -162,20 +162,4 @@ public class LeaveRequestServiceTests : ServiceTestBase
         Assert.Equal([newer.Id, older.Id], list.Select(r => r.Id));
         Assert.Equal("Release week", list[1].ManagerComment);
     }
-
-    /// <summary>Pauses between the overlap check and the save, so a missing lock shows up.</summary>
-    private sealed class SlowBalances(Func<IBalanceCalculator> inner) : IBalanceCalculator
-    {
-        private int _calls;
-
-        public async Task<int> ApprovedAnnualDaysAsync(int employeeId, int year, CancellationToken cancellationToken = default)
-        {
-            // Different pauses keep the two saves apart on the shared test connection.
-            await Task.Delay(Interlocked.Increment(ref _calls) == 1 ? 100 : 300, cancellationToken);
-            return await inner().ApprovedAnnualDaysAsync(employeeId, year, cancellationToken);
-        }
-
-        public Task<int> PendingAnnualDaysAsync(int employeeId, int year, CancellationToken cancellationToken = default) =>
-            inner().PendingAnnualDaysAsync(employeeId, year, cancellationToken);
-    }
 }

@@ -28,6 +28,7 @@ builder.Services.AddDbContext<LeaveTrackerDbContext>(options =>
 builder.Services.AddScoped<IBalanceCalculator, BalanceCalculator>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<ILeaveRequestService, LeaveRequestService>();
+builder.Services.AddScoped<IApprovalService, ApprovalService>();
 
 var app = builder.Build();
 
