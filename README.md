@@ -7,7 +7,9 @@ can send them.
 
 ## Demo
 
-![Animated demo: chat request, confirm, manager approval](docs/demo/demo.gif)
+![Animated demo: AI agent drafts a request, the employee confirms, the manager approves](docs/demo/demo.gif)
+
+Steps 1 to 5 show the AI agent at work: it reads and drafts, and the employee presses Confirm.
 
 [Step-by-step walkthrough](docs/demo/README.md)
 
