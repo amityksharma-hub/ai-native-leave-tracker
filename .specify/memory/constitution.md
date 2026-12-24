@@ -1,50 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Team Leave Tracker Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Fixed Technology Stack
+C#, ASP.NET Core Web API on .NET 11, EF Core with SQLite, Angular 21 with standalone components,
+and Microsoft.Extensions.AI with an OpenAI model for the Copilot. No other frameworks without asking.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Thin Controllers, Service-Owned Rules
+Controllers MUST stay thin. Business rules MUST live in services behind interfaces. Data access
+MUST go through EF Core only. AI tools MUST call these services and MUST NOT query the database.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Tests First for Business Rules
+Backend tests use xUnit; Angular tests use the CLI default runner. Working days, balance, overlap,
+submission, approval and Copilot guardrail rules MUST have tests written before the code and seen
+to fail. Integration tests use SQLite in-memory, never the EF InMemory provider.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Validated Requests, ProblemDetails Errors
+Every request MUST be validated at the API. Errors MUST be ProblemDetails with clear messages and
+MUST NOT expose stack traces or internal details.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Controllable Time
+Services MUST use an injected TimeProvider, never DateTime.Now or UtcNow. "Today" is the local date.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Safe AI Actions
+The Copilot MUST NOT change data without the user's explicit confirmation, enforced by code and
+not only by the prompt. The server MUST fix the employee identity for every tool call. Dates,
+working days and balances MUST be computed by application code, not by the model.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Simple POC
+No authentication, email or deployment. Prefer simple over clever.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Data and Secrets
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- EF Core migrations for every schema change; no EnsureCreated; seed data for the POC.
+- Connection string lives in appsettings.Development.json; *.db files are git-ignored.
+- API keys MUST come from user-secrets or environment variables and MUST NOT be committed.
+
+## Development Workflow
+
+- One phase at a time; build and tests green before moving on; one commit per phase.
+- Scaffold Angular with `npx @angular/cli@21 new LeaveTracker.Web --skip-git --defaults --ssr=false --style=css`.
+- The EF tool is a local tool (dotnet-tools.json), not a global install.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution overrides other practices. Every plan MUST be checked against it and any
+deviation justified in writing. Amendments follow semantic versioning.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24

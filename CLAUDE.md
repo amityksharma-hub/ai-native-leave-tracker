@@ -1,0 +1,24 @@
+# Team Leave Tracker (AI-native POC)
+
+Employees request leave and see their balance; a manager approves or rejects; an AI Copilot does the
+same requests by chat. Follow the constitution in .specify/memory/constitution.md.
+
+Requirements: docs/ (user stories 1-3, functional flow, architecture). Feature specs: specs/.
+
+## Layout
+- src/LeaveTracker.Api   ASP.NET Core Web API (.NET 11), port 5080
+- src/LeaveTracker.Web   Angular 21, port 4200, proxies /api to 5080
+- tests/LeaveTracker.Tests  xUnit
+- LeaveTracker.slnx
+
+## Commands (available once setup is done)
+- dotnet build LeaveTracker.slnx
+- dotnet test LeaveTracker.slnx
+- dotnet run --project src/LeaveTracker.Api
+- In src/LeaveTracker.Web: npm install, npx ng serve, npx ng test --watch=false, npx ng build
+
+## Rules that are easy to get wrong
+- Balance shown = allowance minus Approved Annual days this year.
+- Submit check also subtracts Pending; approval check subtracts Approved only.
+- Each calendar year has its own allowance; a request cannot span two years.
+- The manager does not request leave.
