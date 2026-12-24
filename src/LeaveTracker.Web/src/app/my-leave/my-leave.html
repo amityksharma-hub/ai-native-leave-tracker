@@ -1,0 +1,58 @@
+@if (balance(); as b) {
+  <section class="card balance">
+    <p>Remaining Annual balance: <strong>{{ b.remaining }}</strong></p>
+    <small>{{ b.year }} · {{ b.approvedDays }} of {{ b.allowance }} days approved</small>
+  </section>
+}
+
+<section class="card">
+  <h2>Request leave</h2>
+
+  @if (errors().length) {
+    <ul class="errors" role="alert">
+      @for (message of errors(); track message) {
+        <li>{{ message }}</li>
+      }
+    </ul>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Start date <input type="date" formControlName="startDate" /></label>
+    <label>End date <input type="date" formControlName="endDate" /></label>
+    <label>Type
+      <select formControlName="type">
+        <option value="Annual">Annual</option>
+        <option value="Sick">Sick</option>
+      </select>
+    </label>
+    <label class="wide">Reason (optional)
+      <textarea formControlName="reason" maxlength="200" rows="2"></textarea>
+    </label>
+    <button type="submit" [disabled]="saving()">Submit request</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>My requests</h2>
+  @if (requests().length) {
+    <table>
+      <thead>
+        <tr><th>Dates</th><th>Type</th><th>Days</th><th>Reason</th><th>Status</th><th>Manager comment</th></tr>
+      </thead>
+      <tbody>
+        @for (r of requests(); track r.id) {
+          <tr>
+            <td>{{ r.startDate | date: 'd MMM y' }} – {{ r.endDate | date: 'd MMM y' }}</td>
+            <td>{{ r.type }}</td>
+            <td>{{ r.workingDays }}</td>
+            <td>{{ r.reason }}</td>
+            <td><span class="status" [class]="'status ' + r.status.toLowerCase()">{{ r.status }}</span></td>
+            <td>{{ r.managerComment }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No requests yet.</p>
+  }
+</section>

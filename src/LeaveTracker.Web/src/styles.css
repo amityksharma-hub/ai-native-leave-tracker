@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+:root { --accent: #1f4e79; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f7; color: #1c2430; }
+.card { background: #fff; border: 1px solid #dde2e8; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; overflow-x: auto; }
+h2 { margin-top: 0; font-size: 1.1rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+input, select, textarea, button { font: inherit; padding: 0.4rem 0.5rem; }
+button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 0.5rem 1rem; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e6e9ee; }
+.errors { background: #fdecea; border: 1px solid #f5c2bd; border-radius: 6px; padding: 0.5rem 1rem 0.5rem 2rem; color: #8a1c12; }
+.status { padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.85rem; }
+.status.pending { background: #fff4ce; }
+.status.approved { background: #dff6dd; }
+.status.rejected { background: #fde7e9; }

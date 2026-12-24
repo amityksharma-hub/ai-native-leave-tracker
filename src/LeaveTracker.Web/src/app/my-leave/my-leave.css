@@ -1,0 +1,6 @@
+.balance p { margin: 0; font-size: 1.25rem; }
+.balance strong { font-size: 2rem; color: var(--accent); }
+form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.wide { grid-column: 1 / -1; }
+button { justify-self: start; }
+@media (max-width: 600px) { form { grid-template-columns: 1fr; } }

@@ -59,14 +59,14 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 **Independent test**: quickstart.md checks 1 to 7. This is the first demo.
 
-- [ ] T035 [P] [US1] Specs for problemMessages and LeaveApiService in UI/core
-- [ ] T036 [P] [US1] API types in UI/core/api.models.ts
-- [ ] T037 [US1] UI/core/problem-messages.ts and leave-api.service.ts
-- [ ] T038 [US1] UI/core/current-user.service.ts
-- [ ] T039 [US1] App shell, person selector and routes in UI/app.ts, app.routes.ts, app.config.ts (with an Approvals placeholder)
-- [ ] T040 [US1] My leave spec in UI/my-leave/my-leave.spec.ts
-- [ ] T041 [US1] MyLeave component in UI/my-leave (balance, form, list, errors; reason maxlength per data-model.md `LeaveRequest.Reason`)
-- [ ] T042 [US1] Run UI/ tests, build, and browser checks 1 to 7
+- [X] T035 [P] [US1] Specs for problemMessages and LeaveApiService in UI/core
+- [X] T036 [P] [US1] API types in UI/core/api.models.ts
+- [X] T037 [US1] UI/core/problem-messages.ts and leave-api.service.ts
+- [X] T038 [US1] UI/core/current-user.service.ts
+- [X] T039 [US1] App shell, person selector and routes in UI/app.ts, app.routes.ts, app.config.ts (with an Approvals placeholder)
+- [X] T040 [US1] My leave spec in UI/my-leave/my-leave.spec.ts
+- [X] T041 [US1] MyLeave component in UI/my-leave (balance, form, list, errors; reason maxlength per data-model.md `LeaveRequest.Reason`)
+- [X] T042 [US1] Run UI/ tests, build, and browser checks 1 to 7
 
 ## Phase 5: US2 API (P2)
 

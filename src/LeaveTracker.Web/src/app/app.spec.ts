@@ -1,23 +1,23 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { App } from './app';
+import { LeaveApiService } from './core/leave-api.service';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
-  });
+  it('lists everyone in the person selector', async () => {
+    const people = [
+      { id: 2, name: 'Alice', managerId: 1, isManager: false },
+      { id: 1, name: 'Maria Manager', managerId: null, isManager: true },
+    ];
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: LeaveApiService, useValue: { getEmployees: () => of(people) } }],
+    });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, LeaveTracker.Web');
+    const options = (fixture.nativeElement as HTMLElement).querySelectorAll('option');
+
+    expect([...options].map((o) => o.textContent?.trim())).toEqual(['Alice', 'Maria Manager']);
   });
 });
