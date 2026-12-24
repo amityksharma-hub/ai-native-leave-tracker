@@ -6,7 +6,7 @@ As an employee, I want to request leave and ask about my balance using a natural
 
 - A chat panel is added to the My leave page.
 - The employee can type natural-language messages (e.g. "I want to take next Friday off"). Vague dates such as "next week" lead to a follow-up question.
-- Before anything is submitted, the Copilot shows leave type, start and end dates, working days and projected remaining balance, and asks for confirmation.
+- Before anything is submitted, the Copilot shows a draft with leave type, start and end dates, working days and days left, with Confirm and Cancel buttons. Typing "yes" does not submit.
 - Confirmation is enforced by the server code, not only by the model's instructions.
 - The server fixes the employee identity; the model cannot choose whose leave it reads or creates.
 - Balances are for the calendar year of the requested leave. Working days are calculated by the application, not the model.

@@ -13,11 +13,10 @@ Employee                         API                                   SQLite
 Employee via AI Copilot
   |-- "I want next Fri off" ----> POST /api/agent/chat
   |                                 agent reads balance, drafts (nothing saved)
-  |<-- summary + "Confirm?" ------|
-  |-- "Yes, submit" ------------> POST /api/agent/chat
-  |                                 code checks a confirmed draft exists
+  |<-- reply + draft card --------|
+  |-- press "Confirm" ----------> POST /api/leave-requests (same checks as the form)
   |                                 insert (Pending) ---------------> LeaveRequests
-  |<-- "Done" --------------------|
+  |<-- 201 + request -------------|
 
 Manager
   |-- open "Approvals" ---------> GET /api/managers/{id}/pending
