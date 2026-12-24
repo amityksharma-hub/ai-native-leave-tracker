@@ -10,15 +10,15 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create LeaveTracker.slnx with `dotnet new sln -n LeaveTracker`
-- [ ] T002 `dotnet new webapi --use-controllers` in src/LeaveTracker.Api; remove WeatherForecast files and HTTPS redirection; add to solution
-- [ ] T003 Add EF Core 11 Sqlite and Design packages to API/LeaveTracker.Api.csproj
-- [ ] T004 Create xUnit project in tests/LeaveTracker.Tests; reference the API; add Mvc.Testing and EF Sqlite; remove UnitTest1.cs
-- [ ] T005 Pin API to http://localhost:5080 in API/Properties/launchSettings.json; add ConnectionStrings:LeaveTracker to API/appsettings.Development.json
-- [ ] T006 [P] Add local dotnet-ef tool in dotnet-tools.json
-- [ ] T007 [P] Scaffold src/LeaveTracker.Web with the npx command in the constitution
-- [ ] T008 Add src/LeaveTracker.Web/proxy.conf.json (/api to :5080) and set it in angular.json
-- [ ] T009 Build the solution and `npx ng build`; confirm no .db or nested .git in `git status`
+- [X] T001 Create LeaveTracker.slnx with `dotnet new sln -n LeaveTracker`
+- [X] T002 `dotnet new webapi --use-controllers` in src/LeaveTracker.Api; remove WeatherForecast files and HTTPS redirection; add to solution
+- [X] T003 Add EF Core 11 Sqlite and Design packages to API/LeaveTracker.Api.csproj
+- [X] T004 Create xUnit project in tests/LeaveTracker.Tests; reference the API; add Mvc.Testing and EF Sqlite; remove UnitTest1.cs
+- [X] T005 Pin API to http://localhost:5080 in API/Properties/launchSettings.json; add ConnectionStrings:LeaveTracker to API/appsettings.Development.json
+- [X] T006 [P] Add local dotnet-ef tool in dotnet-tools.json
+- [X] T007 [P] Scaffold src/LeaveTracker.Web with the npx command in the constitution
+- [X] T008 Add src/LeaveTracker.Web/proxy.conf.json (/api to :5080) and set it in angular.json
+- [X] T009 Build the solution and `npx ng build`; confirm no .db or nested .git in `git status`
 
 ## Phase 2: Foundation (blocks both stories)
 
