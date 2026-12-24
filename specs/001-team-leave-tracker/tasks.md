@@ -22,19 +22,19 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 ## Phase 2: Foundation (blocks both stories)
 
-- [ ] T010 [P] FixedTimeProvider in Tests/TestSupport/FixedTimeProvider.cs
-- [ ] T011 [P] Enums in API/Domain/LeaveType.cs and LeaveStatus.cs (data-model.md `LeaveRequest.Type`, `LeaveRequest.Status`)
-- [ ] T012 [P] Employee in API/Domain/Employee.cs (data-model.md `Employee.Id`, `Employee.Name`, `Employee.ManagerId`, `Employee.AnnualAllowance`)
-- [ ] T013 [P] LeaveRequest in API/Domain/LeaveRequest.cs (data-model.md `LeaveRequest.Id`, `LeaveRequest.EmployeeId`, `LeaveRequest.StartDate`, `LeaveRequest.EndDate`, `LeaveRequest.Reason`, `LeaveRequest.WorkingDays`, `LeaveRequest.ManagerComment`, `LeaveRequest.CreatedAt`, `LeaveRequest.DecidedAt`)
-- [ ] T014 LeaveTrackerDbContext in API/Data/LeaveTrackerDbContext.cs (string enums, concurrency token, index)
-- [ ] T015 Wire DbContext, TimeProvider, controllers, JSON string enums and camelCase error keys in API/Program.cs
-- [ ] T016 InitialCreate migration in API/Data/Migrations
-- [ ] T017 SqliteTestDb and TestData builders in Tests/TestSupport
-- [ ] T018 Write exception handler tests in Tests/Unit/ProblemDetailsExceptionHandlerTests.cs; see them fail
-- [ ] T019 LeaveRuleException and ProblemDetailsExceptionHandler in API/Errors; register in Program.cs
-- [ ] T020 CustomWebApplicationFactory in Tests/TestSupport
-- [ ] T021 Write seeder tests in Tests/Unit/DbSeederTests.cs (single seed year); see them fail
-- [ ] T022 DbSeeder in API/Data/DbSeeder.cs; migrate and seed in Development
+- [X] T010 [P] FixedTimeProvider in Tests/TestSupport/FixedTimeProvider.cs
+- [X] T011 [P] Enums in API/Domain/LeaveType.cs and LeaveStatus.cs (data-model.md `LeaveRequest.Type`, `LeaveRequest.Status`)
+- [X] T012 [P] Employee in API/Domain/Employee.cs (data-model.md `Employee.Id`, `Employee.Name`, `Employee.ManagerId`, `Employee.AnnualAllowance`)
+- [X] T013 [P] LeaveRequest in API/Domain/LeaveRequest.cs (data-model.md `LeaveRequest.Id`, `LeaveRequest.EmployeeId`, `LeaveRequest.StartDate`, `LeaveRequest.EndDate`, `LeaveRequest.Reason`, `LeaveRequest.WorkingDays`, `LeaveRequest.ManagerComment`, `LeaveRequest.CreatedAt`, `LeaveRequest.DecidedAt`)
+- [X] T014 LeaveTrackerDbContext in API/Data/LeaveTrackerDbContext.cs (string enums, concurrency token, index)
+- [X] T015 Wire DbContext, TimeProvider, controllers, JSON string enums and camelCase error keys in API/Program.cs
+- [X] T016 InitialCreate migration in API/Data/Migrations
+- [X] T017 SqliteTestDb and TestData builders in Tests/TestSupport
+- [X] T018 Write exception handler tests in Tests/Unit/ProblemDetailsExceptionHandlerTests.cs; see them fail
+- [X] T019 LeaveRuleException and ProblemDetailsExceptionHandler in API/Errors; register in Program.cs
+- [X] T020 CustomWebApplicationFactory in Tests/TestSupport
+- [X] T021 Write seeder tests in Tests/Unit/DbSeederTests.cs (single seed year); see them fail
+- [X] T022 DbSeeder in API/Data/DbSeeder.cs; migrate and seed in Development
 
 **Checkpoint**: tests green; running the API creates leavetracker.db.
 
