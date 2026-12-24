@@ -5,6 +5,12 @@ A small leave app built spec-first with [Claude Code](https://claude.com/claude-
 and a manager approves or rejects it. An AI Copilot drafts requests from plain language; only the employee
 can send them.
 
+## Demo
+
+![Animated demo: chat request, confirm, manager approval](docs/demo/demo.gif)
+
+[Step-by-step walkthrough](docs/demo/README.md)
+
 ## Screens
 
 **AI Copilot: a plain-language request becomes a draft, and nothing is sent until Confirm**
