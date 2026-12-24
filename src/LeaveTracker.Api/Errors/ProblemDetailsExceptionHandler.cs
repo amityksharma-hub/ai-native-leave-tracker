@@ -31,6 +31,7 @@ public class ProblemDetailsExceptionHandler : IExceptionHandler
         RuleKind.NotFound => StatusCodes.Status404NotFound,
         RuleKind.Forbidden => StatusCodes.Status403Forbidden,
         RuleKind.Conflict => StatusCodes.Status409Conflict,
+        RuleKind.Unavailable => StatusCodes.Status503ServiceUnavailable,
         _ => StatusCodes.Status400BadRequest,
     };
 

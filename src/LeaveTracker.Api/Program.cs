@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using LeaveTracker.Api.Data;
 using LeaveTracker.Api.Errors;
 using LeaveTracker.Api.Services;
+using LeaveTracker.Api.Services.Copilot;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,6 +30,9 @@ builder.Services.AddScoped<IBalanceCalculator, BalanceCalculator>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<ILeaveRequestService, LeaveRequestService>();
 builder.Services.AddScoped<IApprovalService, ApprovalService>();
+builder.Services.AddSingleton(sp => CopilotChatClient.Create(sp.GetRequiredService<IConfiguration>()));
+builder.Services.AddSingleton(new CopilotOptions());
+builder.Services.AddScoped<ICopilotService, CopilotService>();
 
 var app = builder.Build();
 

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -18,6 +19,9 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
     public FixedTimeProvider Clock { get; } = new(2026, 3, 2);
 
+    /// <summary>Stands in for the model, so no test can reach a real AI service.</summary>
+    public ScriptedChatClient Chat { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         _connection.Open();
@@ -28,6 +32,8 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
             services.RemoveAll<IDbContextOptionsConfiguration<LeaveTrackerDbContext>>();
             services.AddDbContext<LeaveTrackerDbContext>(options => options.UseSqlite(_connection));
             services.AddSingleton<TimeProvider>(Clock);
+            services.RemoveAll<IChatClient>();
+            services.AddSingleton<IChatClient>(Chat);
         });
     }
 

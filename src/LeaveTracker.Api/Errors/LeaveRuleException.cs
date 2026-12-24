@@ -1,6 +1,6 @@
 namespace LeaveTracker.Api.Errors;
 
-public enum RuleKind { Validation, NotFound, Forbidden, Conflict }
+public enum RuleKind { Validation, NotFound, Forbidden, Conflict, Unavailable }
 
 public record RuleError(string Field, string Message);
 

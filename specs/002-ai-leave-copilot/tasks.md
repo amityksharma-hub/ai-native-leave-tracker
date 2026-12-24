@@ -14,11 +14,11 @@ API = `src/LeaveTracker.Api`, Tests = `tests/LeaveTracker.Tests`, UI = `src/Leav
 
 **Independent test**: a balance question returns the same figures as the page.
 
-- [ ] T005 [US1] Scripted chat client in Tests/TestSupport/ScriptedChatClient.cs
-- [ ] T006 [US1] Tests for the balance tool and chat endpoint in Tests/Unit/CopilotServiceTests.cs and Tests/Integration/AgentApiTests.cs
-- [ ] T007 [US1] Balance tool in API/Services/Copilot/LeaveTools.cs
-- [ ] T008 [US1] CopilotService in API/Services/Copilot (data-model.md `ChatMessage.role`, `ChatMessage.content`; 20-message history, 30 second limit)
-- [ ] T009 [US1] AgentController, 503 errors and chat client registration in API
+- [X] T005 [US1] Scripted chat client in Tests/TestSupport/ScriptedChatClient.cs
+- [X] T006 [US1] Tests for the balance tool and chat endpoint in Tests/Unit/CopilotServiceTests.cs and Tests/Integration/AgentApiTests.cs
+- [X] T007 [US1] Balance tool in API/Services/Copilot/LeaveTools.cs
+- [X] T008 [US1] CopilotService in API/Services/Copilot (data-model.md `ChatMessage.role`, `ChatMessage.content`; 20-message history, 30 second limit)
+- [X] T009 [US1] AgentController, 503 errors and chat client registration in API
 
 ## Phase 3: Drafting (US2, API)
 
