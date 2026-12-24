@@ -89,9 +89,9 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 ## Phase 7: Polish
 
-- [ ] T052 [P] Search API/ for DateTime.Now, UtcNow, EnsureCreated and hard-coded connection strings
-- [ ] T053 [P] Write README.md with screenshots and the spec-driven workflow
-- [ ] T054 Update commands in CLAUDE.md; run all tests, builds and quickstart.md
+- [X] T052 [P] Search API/ for DateTime.Now, UtcNow, EnsureCreated and hard-coded connection strings
+- [X] T053 [P] Write README.md with screenshots and the spec-driven workflow
+- [X] T054 Update commands in CLAUDE.md; run all tests, builds and quickstart.md
 
 ## Dependencies
 

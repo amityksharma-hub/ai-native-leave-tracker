@@ -11,11 +11,14 @@ Requirements: docs/ (user stories 1-3, functional flow, architecture). Feature s
 - tests/LeaveTracker.Tests  xUnit
 - LeaveTracker.slnx
 
-## Commands (available once setup is done)
+## Commands
 - dotnet build LeaveTracker.slnx
 - dotnet test LeaveTracker.slnx
-- dotnet run --project src/LeaveTracker.Api
-- In src/LeaveTracker.Web: npm install, npx ng serve, npx ng test --watch=false, npx ng build
+- dotnet test LeaveTracker.slnx --filter "FullyQualifiedName~ApprovalServiceTests"
+- dotnet run --project src/LeaveTracker.Api   (migrates and seeds in Development)
+- dotnet tool run dotnet-ef migrations add <Name> -p src/LeaveTracker.Api -o Data/Migrations
+- In src/LeaveTracker.Web: npm install, npm start, npx ng test --watch=false (Vitest), npx ng build
+- .claude/launch.json starts both servers for the preview pane
 
 ## Rules that are easy to get wrong
 - Balance shown = allowance minus Approved Annual days this year.
