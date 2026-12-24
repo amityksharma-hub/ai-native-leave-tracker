@@ -24,8 +24,8 @@ API = `src/LeaveTracker.Api`, Tests = `tests/LeaveTracker.Tests`, UI = `src/Leav
 
 **Independent test**: a draft is returned and no request is saved.
 
-- [ ] T010 [US2] Tests for drafts, refusals and hostile messages in Tests/Unit/CopilotDraftTests.cs
-- [ ] T011 [US2] Draft tool in API/Services/Copilot/LeaveTools.cs and draft in the response
+- [X] T010 [US2] Tests for drafts, refusals and hostile messages in Tests/Unit/CopilotDraftTests.cs
+- [X] T011 [US2] Draft tool in API/Services/Copilot/LeaveTools.cs and draft in the response
 
 ## Phase 4: Chat panel (US1, US2)
 

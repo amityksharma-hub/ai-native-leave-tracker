@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace LeaveTracker.Tests.Unit;
 
-public class CopilotServiceTests : ServiceTestBase
+public partial class CopilotServiceTests : ServiceTestBase
 {
     private readonly ScriptedChatClient _model = new();
 
@@ -20,7 +20,7 @@ public class CopilotServiceTests : ServiceTestBase
         var balances = new BalanceCalculator(db);
         return new(client ?? _model, new EmployeeService(db, balances, Clock), balances, Clock,
             new CopilotOptions { Timeout = timeout ?? TimeSpan.FromSeconds(30) },
-            NullLogger<CopilotService>.Instance);
+            NullLogger<CopilotService>.Instance, Requests());
     }
 
     private AgentChatRequestDto Ask(params ChatMessageDto?[] messages) => new()
@@ -69,9 +69,8 @@ public class CopilotServiceTests : ServiceTestBase
 
         await Copilot().ChatAsync(Ask());
 
-        var tool = Assert.Single(_model.Tools);
-        Assert.Equal("get_leave_balance", tool.Name);
-        Assert.DoesNotContain("employee", tool.JsonSchema.ToString(), StringComparison.OrdinalIgnoreCase);
+        Assert.All(_model.Tools, tool =>
+            Assert.DoesNotContain("employee", tool.JsonSchema.ToString(), StringComparison.OrdinalIgnoreCase));
         Assert.Contains("\"approved\":0", Assert.Single(_model.ToolResults));
     }
 

@@ -12,7 +12,7 @@ public interface ICopilotService
 
 public class CopilotService(
     IChatClient chatClient, IEmployeeService employees, IBalanceCalculator balances, TimeProvider time,
-    CopilotOptions options, ILogger<CopilotService> logger) : ICopilotService
+    CopilotOptions options, ILogger<CopilotService> logger, ILeaveRequestService requests) : ICopilotService
 {
     private const int HistoryLimit = 20;
     private const int UserLimit = 1000;
@@ -24,7 +24,7 @@ public class CopilotService(
     {
         var history = Read(request.Messages);
         var employeeId = await RequireEmployeeAsync(request.EmployeeId, cancellationToken);
-        var tools = new LeaveTools(employeeId, employees, balances, time);
+        var tools = new LeaveTools(employeeId, employees, balances, requests, time);
 
         // Not disposed: disposing it would dispose the shared client underneath.
         var client = new FunctionInvokingChatClient(chatClient) { MaximumIterationsPerRequest = ToolRoundLimit };
@@ -37,7 +37,7 @@ public class CopilotService(
                 [new ChatMessage(ChatRole.System, Instructions()), .. history],
                 new ChatOptions { Tools = tools.All() },
                 either.Token);
-            return new AgentChatResponseDto(response.Text, null);
+            return new AgentChatResponseDto(response.Text, tools.Draft);
         }
         catch (Exception exception) when (exception is not LeaveRuleException && !cancellationToken.IsCancellationRequested)
         {
@@ -75,12 +75,24 @@ public class CopilotService(
     private static LeaveRuleException Invalid(string field, string message) =>
         new([new RuleError(field, message)]);
 
-    private string Instructions() => string.Create(CultureInfo.InvariantCulture, $"""
-        You are the Leave Copilot in a team leave tracker. You help one employee with their own leave.
-        Today is {time.GetLocalNow():dddd d MMMM yyyy}.
-        - Get every figure from your tools. Never calculate or guess a balance or a number of days.
-        - You can only see this employee's leave. Say so if asked about anyone else.
-        - You cannot submit, change, approve or cancel a request.
-        - Answer briefly, in plain sentences. You may use bullet points and **bold**, nothing else.
-        """);
+    private string Instructions()
+    {
+        var today = DateOnly.FromDateTime(time.GetLocalNow().DateTime);
+        // Models are unreliable at weekday arithmetic, so the coming days are listed for them.
+        var coming = string.Join(", ", Enumerable.Range(1, 14)
+            .Select(i => today.AddDays(i).ToString("dddd yyyy-MM-dd", CultureInfo.InvariantCulture)));
+
+        return string.Create(CultureInfo.InvariantCulture, $"""
+            You are the Leave Copilot in a team leave tracker. You help one employee with their own leave.
+            Today is {today:dddd d MMMM yyyy}. The coming days are: {coming}.
+            "Next Friday" means the first Friday after today.
+            - Get every figure from your tools. Never calculate or guess a balance or a number of days.
+            - To request leave, call draft_leave_request. If the dates are unclear, ask which days first.
+            - You cannot submit, change, approve or cancel a request. Only the employee can submit, by
+              pressing Confirm under the draft. Typing "yes" does not submit, so never say it was sent.
+            - If a draft is refused, explain why in plain words and suggest an alternative.
+            - You can only see this employee's leave. Say so if asked about anyone else.
+            - Answer briefly, in plain sentences. You may use bullet points and **bold**, nothing else.
+            """);
+    }
 }

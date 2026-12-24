@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using LeaveTracker.Tests.TestSupport;
 
 namespace LeaveTracker.Tests.Integration;
@@ -54,6 +55,31 @@ public class AgentApiTests : IDisposable
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
         Assert.Contains("You can still use the form.", body);
         Assert.DoesNotContain("sk-secret", body);
+    }
+
+    [Fact]
+    public async Task A_draft_is_saved_only_when_it_is_posted_as_a_request()
+    {
+        _factory.Chat
+            .CallTool("draft_leave_request", new() { ["startDate"] = "2026-03-06", ["endDate"] = "2026-03-06" })
+            .Say("Please confirm.");
+
+        var reply = await (await Chat()).Content.ReadFromJsonAsync<JsonElement>();
+        var draft = reply.GetProperty("draft");
+        var saved = 0;
+        _factory.WithDb(db => saved = db.LeaveRequests.Count());
+        Assert.Equal(0, saved);
+
+        // What the Confirm button sends.
+        var confirm = await _client.PostAsJsonAsync("/api/leave-requests", new
+        {
+            employeeId = _alice,
+            type = draft.GetProperty("type").GetString(),
+            startDate = draft.GetProperty("startDate").GetString(),
+            endDate = draft.GetProperty("endDate").GetString(),
+        });
+
+        Assert.Equal(HttpStatusCode.Created, confirm.StatusCode);
     }
 
     public void Dispose() => _factory.Dispose();
