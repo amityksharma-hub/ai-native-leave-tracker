@@ -2,9 +2,14 @@
 
 A small leave app built spec-first with [Claude Code](https://claude.com/claude-code) and
 [GitHub Spec Kit](https://github.com/github/spec-kit): employees request leave and see their balance,
-and a manager approves or rejects it.
+and a manager approves or rejects it. An AI Copilot drafts requests from plain language; only the employee
+can send them.
 
 ## Screens
+
+**AI Copilot: a plain-language request becomes a draft, and nothing is sent until Confirm**
+
+![Leave Copilot](docs/images/copilot.jpg)
 
 **Manager: pending requests, with a warning when teammates are already off**
 
@@ -27,6 +32,23 @@ balance card shows the current year, 2026.
 - Two simultaneous submits or approvals cannot overdraw a balance.
 
 There is no login: a person selector stands in for it. This is a proof of concept.
+
+## The Copilot
+
+The model is given two tools: read the balance, and draft a request. It has no tool that writes, and it
+cannot choose whose leave it sees. Confirm posts the draft to the same endpoint as the form, so every
+rule runs again. Dates, working days and balances are calculated by the application.
+
+Testing with the real model (`gpt-4o-mini`) showed why the code matters:
+
+- It did weekday arithmetic wrong ("next Friday" became a Wednesday). The application now works the
+  dates out and hands them to the model.
+- It drafted a three-day request as three one-day drafts, so only the last day would have been sent.
+  The draft tool now combines back-to-back days.
+
+After those fixes, 10 sample phrasings gave the intended dates and type in 30 of 30 attempts. The
+instructions were tuned against those same phrasings, so expect less on new wording, and read the draft
+before confirming.
 
 ## Stack
 
@@ -52,6 +74,15 @@ npm start --prefix src/LeaveTracker.Web
 Open http://localhost:4200. The database is created and seeded on first run; delete
 `src/LeaveTracker.Api/leavetracker.db` to reset it.
 
+To use the Copilot, add your own OpenAI key. It is stored outside the repository:
+
+```
+dotnet user-secrets set "OpenAI:ApiKey" "<your key>" --project src/LeaveTracker.Api
+```
+
+Chat messages and the selected person's leave figures are sent to OpenAI. Without a key the rest of the
+app works and the panel says it is not set up. The model is set by `OpenAI:Model` in `appsettings.json`.
+
 ## Test it
 
 ```
@@ -72,7 +103,5 @@ Each step produced a document that was reviewed before the next one started.
 | Task list | [tasks.md](specs/001-team-leave-tracker/tasks.md) |
 | Implementation | One commit per phase, business rules tested before they were written |
 
-## Next
-
-An AI Leave Copilot ([user story](docs/user-story-3.md)): request leave by chat, with confirmation
-enforced by code.
+The Copilot went through the same steps, in [specs/002-ai-leave-copilot](specs/002-ai-leave-copilot).
+Its tests use a scripted stand-in for the model, so they need no key.

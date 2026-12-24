@@ -47,6 +47,8 @@ public class LeaveTools(
         string startDate, string endDate, string? type = null, string? reason = null,
         CancellationToken cancellationToken = default)
     {
+        // The panel shows one draft, so a second call in the same turn must not silently replace the first.
+        var earlier = Draft;
         Draft = null;
 
         if (!TryDate(startDate, out var from) || !TryDate(endDate, out var to))
@@ -55,6 +57,18 @@ public class LeaveTools(
             return Refused("The type must be Annual or Sick.");
 
         var trimmed = string.IsNullOrWhiteSpace(reason) ? null : reason.Trim();
+        var separate = false;
+        if (earlier is not null && (from > earlier.EndDate || to < earlier.StartDate))
+        {
+            // Models often draft several days one at a time. Back-to-back days are one request.
+            if (leaveType == earlier.Type && BackToBack(earlier, from, to))
+            {
+                (from, to) = (Min(from, earlier.StartDate), Max(to, earlier.EndDate));
+                trimmed ??= earlier.Reason;
+            }
+            else separate = true;
+        }
+
         try
         {
             var check = await requests.CheckAsync(new CreateLeaveRequestDto
@@ -62,15 +76,35 @@ public class LeaveTools(
                 EmployeeId = employeeId, StartDate = from, EndDate = to, Type = leaveType, Reason = trimmed,
             }, cancellationToken);
 
+            if (separate)
+            {
+                Draft = earlier;
+                return Refused($"Only one draft can be shown, and it is for {Spoken(earlier!.StartDate)} to " +
+                    $"{Spoken(earlier.EndDate)}. Tell the employee to confirm it first, then ask for the rest.");
+            }
+
             Draft = new(leaveType, from, to, trimmed, check.WorkingDays, check.AvailableAfter);
             return new(true, [], Draft, Spoken(from), Spoken(to),
-                "Not saved yet. The employee must press Confirm.");
+                "This is the only draft and it replaces every earlier draft, so describe this one alone. " +
+                "Not saved yet: the employee must press Confirm.");
         }
         catch (LeaveRuleException rule)
         {
             return Refused([.. rule.Errors.Select(e => e.Message).DefaultIfEmpty(rule.Message)]);
         }
     }
+
+    /// <summary>True when only weekend days lie between the two ranges.</summary>
+    private static bool BackToBack(LeaveDraftDto earlier, DateOnly from, DateOnly to)
+    {
+        var (gapStart, gapEnd) = from > earlier.EndDate
+            ? (earlier.EndDate.AddDays(1), from.AddDays(-1))
+            : (to.AddDays(1), earlier.StartDate.AddDays(-1));
+        return gapStart > gapEnd || WorkingDays.Count(gapStart, gapEnd) == 0;
+    }
+
+    private static DateOnly Min(DateOnly a, DateOnly b) => a < b ? a : b;
+    private static DateOnly Max(DateOnly a, DateOnly b) => a > b ? a : b;
 
     private static DraftAnswer Refused(params string[] problems) => new(false, problems);
 

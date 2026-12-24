@@ -11,6 +11,12 @@ Requirements: docs/ (user stories 1-3, functional flow, architecture). Feature s
 - tests/LeaveTracker.Tests  xUnit
 - LeaveTracker.slnx
 
+## AI Copilot
+- Code: src/LeaveTracker.Api/Services/Copilot, panel in src/LeaveTracker.Web/src/app/my-leave/copilot.
+- The model has no tool that writes; only the Confirm button submits. Keep it that way.
+- The employee id is fixed by the server, never a tool argument.
+- The OpenAI key lives in user-secrets, never in a committed file. Tests use ScriptedChatClient.
+
 ## Commands
 - dotnet build LeaveTracker.slnx
 - dotnet test LeaveTracker.slnx

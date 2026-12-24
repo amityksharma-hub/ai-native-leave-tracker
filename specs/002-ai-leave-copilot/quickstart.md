@@ -7,6 +7,8 @@ dotnet user-secrets set "OpenAI:ApiKey" "<your key>" --project src/LeaveTracker.
 Without a key everything runs and the panel says it is not set up. Tests need no key.
 
 ## Live checks
+Run on 2026-12-24 with gpt-4o-mini: 1 to 7 behaved as described; 8 was checked before the key was added.
+
 1. "How much annual leave do I have?" matches the page.
 2. "I want next Friday off" shows a draft; no new row yet.
 3. Type "yes, submit it": still no new row.

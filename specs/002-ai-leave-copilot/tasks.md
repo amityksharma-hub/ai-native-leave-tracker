@@ -38,8 +38,8 @@ API = `src/LeaveTracker.Api`, Tests = `tests/LeaveTracker.Tests`, UI = `src/Leav
 
 ## Phase 5: Live check and polish
 
-- [ ] T016 Run the live checks in quickstart.md with a real key
-- [ ] T017 Update README.md and CLAUDE.md
-- [ ] T018 Run all tests and builds
+- [X] T016 Run the live checks in quickstart.md with a real key
+- [X] T017 Update README.md and CLAUDE.md
+- [X] T018 Run all tests and builds
 
 Phases run in order.

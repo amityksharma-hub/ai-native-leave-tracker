@@ -17,7 +17,8 @@ Nothing is saved.
 | workingDays | from the application |
 | availableAfter | Annual only: allowance - Approved - Pending - workingDays for that year; otherwise null |
 
-A turn returns at most one draft: the last successful one. A later failed attempt removes it.
+A turn returns at most one draft. Back-to-back days of one type, drafted separately, are combined;
+other separate leave keeps the first draft and says so. A later failed attempt removes it.
 
 ## Tools
 | Tool | Arguments | Result |

@@ -100,7 +100,42 @@ public partial class CopilotServiceTests
         await Copilot().ChatAsync(Ask());
 
         var instructions = _model.Calls[0][0].Text;
-        Assert.Contains("Friday 2026-03-06", instructions);
+        // Worked out by the application: today is Monday 2 March.
+        Assert.Contains("next Friday = 2026-03-06", instructions);
+        Assert.Contains("next Monday = 2026-03-09", instructions);
+        Assert.Contains("tomorrow = 2026-03-03", instructions);
+        Assert.Contains("call draft_leave_request once", instructions);
+        Assert.Contains("next week = 2026-03-09 (Monday) to 2026-03-13 (Friday)", instructions);
         Assert.Contains("Confirm", instructions);
+    }
+
+    [Theory]
+    [InlineData("2026-03-09,2026-03-10,2026-03-11", "2026-03-09", "2026-03-11", 3)]
+    [InlineData("2026-03-11,2026-03-10,2026-03-09", "2026-03-09", "2026-03-11", 3)]
+    [InlineData("2026-03-06,2026-03-09", "2026-03-06", "2026-03-09", 2)] // across a weekend
+    public async Task Days_drafted_one_at_a_time_become_one_draft(string days, string start, string end, int count)
+    {
+        foreach (var day in days.Split(',')) ModelDrafts(day, day);
+        _model.Say("Drafted.");
+
+        var draft = (await Copilot().ChatAsync(Ask())).Draft;
+
+        Assert.Equal((D(start), D(end), count), (draft!.StartDate, draft.EndDate, draft.WorkingDays));
+        Assert.Contains("replaces every earlier draft", _model.ToolResults.Last());
+    }
+
+    [Theory]
+    [InlineData("2026-03-11", "Annual")] // days in between are not asked for
+    [InlineData("2026-03-09", "Sick")]   // a different type
+    public async Task Leave_that_cannot_be_combined_keeps_the_first_draft_and_says_so(string day, string type)
+    {
+        ModelDrafts("2026-03-06", "2026-03-06");
+        ModelDrafts(day, day, type);
+        _model.Say("Drafted.");
+
+        var response = await Copilot().ChatAsync(Ask());
+
+        Assert.Equal(D("2026-03-06"), response.Draft?.EndDate);
+        Assert.Contains("Only one draft", _model.ToolResults.Last());
     }
 }
