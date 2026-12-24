@@ -42,18 +42,18 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 **Independent test**: US1 unit and integration tests pass with no US2 code.
 
-- [ ] T023 [P] [US1] WorkingDays tests in Tests/Unit/WorkingDaysTests.cs
-- [ ] T024 [P] [US1] Balance calculator tests in Tests/Unit/BalanceCalculatorTests.cs
-- [ ] T025 [P] [US1] Employee service tests in Tests/Unit/EmployeeServiceTests.cs
-- [ ] T026 [P] [US1] Submission rule tests (every rule in data-model.md, list order) in Tests/Unit/LeaveRequestServiceTests.cs
-- [ ] T027 [P] [US1] API tests in Tests/Integration/LeaveApiTests.cs
-- [ ] T028 [US1] Run tests and confirm Tests/ fails for the right reasons
-- [ ] T029 [P] [US1] WorkingDays in API/Domain/WorkingDays.cs (data-model.md `LeaveRequest.WorkingDays`)
-- [ ] T030 [P] [US1] DTOs in API/Contracts with nullable required fields (data-model.md `LeaveRequest.EmployeeId`, `LeaveRequest.StartDate`, `LeaveRequest.EndDate`, `LeaveRequest.Type`, `LeaveRequest.Reason`)
-- [ ] T031 [US1] BalanceCalculator in API/Services/BalanceCalculator.cs
-- [ ] T032 [US1] EmployeeService in API/Services/EmployeeService.cs
-- [ ] T033 [US1] LeaveRequestService in API/Services/LeaveRequestService.cs (two-stage validation, per-employee submit lock)
-- [ ] T034 [US1] EmployeesController and LeaveRequestsController in API/Controllers; register services
+- [X] T023 [P] [US1] WorkingDays tests in Tests/Unit/WorkingDaysTests.cs
+- [X] T024 [P] [US1] Balance calculator tests in Tests/Unit/BalanceCalculatorTests.cs
+- [X] T025 [P] [US1] Employee service tests in Tests/Unit/EmployeeServiceTests.cs
+- [X] T026 [P] [US1] Submission rule tests (every rule in data-model.md, list order) in Tests/Unit/LeaveRequestServiceTests.cs
+- [X] T027 [P] [US1] API tests in Tests/Integration/LeaveApiTests.cs
+- [X] T028 [US1] Run tests and confirm Tests/ fails for the right reasons
+- [X] T029 [P] [US1] WorkingDays in API/Domain/WorkingDays.cs (data-model.md `LeaveRequest.WorkingDays`)
+- [X] T030 [P] [US1] DTOs in API/Contracts with nullable required fields (data-model.md `LeaveRequest.EmployeeId`, `LeaveRequest.StartDate`, `LeaveRequest.EndDate`, `LeaveRequest.Type`, `LeaveRequest.Reason`)
+- [X] T031 [US1] BalanceCalculator in API/Services/BalanceCalculator.cs
+- [X] T032 [US1] EmployeeService in API/Services/EmployeeService.cs
+- [X] T033 [US1] LeaveRequestService in API/Services/LeaveRequestService.cs (two-stage validation, per-employee submit lock)
+- [X] T034 [US1] EmployeesController and LeaveRequestsController in API/Controllers; register services
 
 ## Phase 4: Angular shell and My leave (US1)
 

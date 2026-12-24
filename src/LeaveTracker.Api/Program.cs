@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using LeaveTracker.Api.Data;
 using LeaveTracker.Api.Errors;
+using LeaveTracker.Api.Services;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,7 +11,11 @@ builder.Services
     .AddControllers(options =>
         options.ModelMetadataDetailsProviders.Add(new SystemTextJsonValidationMetadataProvider()))
     .AddJsonOptions(options =>
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+    {
+        // Parser messages name internal types, so clients get a generic one instead.
+        options.AllowInputFormatterExceptionMessages = false;
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false));
+    });
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
@@ -20,6 +25,9 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<LeaveTrackerDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("LeaveTracker")
         ?? throw new InvalidOperationException("Connection string 'LeaveTracker' is not configured.")));
+builder.Services.AddScoped<IBalanceCalculator, BalanceCalculator>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+builder.Services.AddScoped<ILeaveRequestService, LeaveRequestService>();
 
 var app = builder.Build();
 
