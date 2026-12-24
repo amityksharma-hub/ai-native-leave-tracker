@@ -5,10 +5,10 @@ API = `src/LeaveTracker.Api`, Tests = `tests/LeaveTracker.Tests`, UI = `src/Leav
 
 ## Phase 1: Setup and draft check
 
-- [ ] T001 Add the AI packages from plan.md to API/LeaveTracker.Api.csproj
-- [ ] T002 Enable user-secrets for API/LeaveTracker.Api.csproj; add OpenAI:Model to API/appsettings.json (no key)
-- [ ] T003 Tests for checking a request without saving in Tests/Unit/LeaveCheckTests.cs
-- [ ] T004 CheckAsync in API/Services/LeaveRequestService.cs (data-model.md `LeaveDraft.workingDays`, `LeaveDraft.availableAfter`, `LeaveDraft.startDate`, `LeaveDraft.endDate`, `LeaveDraft.type`, `LeaveDraft.reason`)
+- [X] T001 Add the AI packages from plan.md to API/LeaveTracker.Api.csproj
+- [X] T002 Enable user-secrets for API/LeaveTracker.Api.csproj; add OpenAI:Model to API/appsettings.json (no key)
+- [X] T003 Tests for checking a request without saving in Tests/Unit/LeaveCheckTests.cs
+- [X] T004 CheckAsync in API/Services/LeaveRequestService.cs (data-model.md `LeaveDraft.workingDays`, `LeaveDraft.availableAfter`, `LeaveDraft.startDate`, `LeaveDraft.endDate`, `LeaveDraft.type`, `LeaveDraft.reason`)
 
 ## Phase 2: Balance questions (US1)
 

@@ -28,6 +28,12 @@ public class LeaveRequestService(LeaveTrackerDbContext db, IBalanceCalculator ba
         }
     }
 
+    public async Task<LeaveCheckDto> CheckAsync(CreateLeaveRequestDto request, CancellationToken cancellationToken = default)
+    {
+        var valid = await ValidateAsync(request, cancellationToken);
+        return new LeaveCheckDto(valid.WorkingDays, valid.Available - valid.WorkingDays);
+    }
+
     public async Task<IReadOnlyList<LeaveRequestDto>> ListForEmployeeAsync(int employeeId, CancellationToken cancellationToken = default)
     {
         var name = await db.Employees.Where(e => e.Id == employeeId).Select(e => e.Name)
@@ -41,8 +47,31 @@ public class LeaveRequestService(LeaveTrackerDbContext db, IBalanceCalculator ba
         return requests.Select(r => r.ToDto(name)).ToList();
     }
 
-    /// <summary>data-model.md "Submission validation": shape rules first, then overlap and balance.</summary>
     private async Task<LeaveRequestDto> SaveAsync(CreateLeaveRequestDto request, CancellationToken cancellationToken)
+    {
+        var valid = await ValidateAsync(request, cancellationToken);
+        var saved = new LeaveRequest
+        {
+            EmployeeId = valid.Employee.Id,
+            StartDate = valid.From,
+            EndDate = valid.To,
+            Type = request.Type!.Value,
+            Reason = valid.Reason,
+            WorkingDays = valid.WorkingDays,
+            Status = LeaveStatus.Pending,
+            CreatedAt = time.GetUtcNow().UtcDateTime,
+        };
+        db.LeaveRequests.Add(saved);
+        await db.SaveChangesAsync(cancellationToken);
+        return saved.ToDto(valid.Employee.Name);
+    }
+
+    /// <summary>A request that passed every rule. Available is set for Annual leave only.</summary>
+    private record ValidRequest(
+        Employee Employee, DateOnly From, DateOnly To, string? Reason, int WorkingDays, int? Available);
+
+    /// <summary>data-model.md "Submission validation": shape rules first, then overlap and balance.</summary>
+    private async Task<ValidRequest> ValidateAsync(CreateLeaveRequestDto request, CancellationToken cancellationToken)
     {
         var errors = new List<RuleError>();
         void Refuse(string field, string message) => errors.Add(new RuleError(field, message));
@@ -88,30 +117,18 @@ public class LeaveRequestService(LeaveTrackerDbContext db, IBalanceCalculator ba
             cancellationToken);
         if (overlaps) Refuse("dates", "These dates overlap one of your pending or approved requests.");
 
+        int? available = null;
         if (request.Type == LeaveType.Annual)
         {
-            var available = employee!.AnnualAllowance
+            available = employee!.AnnualAllowance
                 - await balances.ApprovedAnnualDaysAsync(employee.Id, from.Year, cancellationToken)
                 - await balances.PendingAnnualDaysAsync(employee.Id, from.Year, cancellationToken);
             if (workingDays > available)
-                Refuse("type", $"Not enough Annual leave: {Math.Max(0, available)} days available.");
+                Refuse("type", $"Not enough Annual leave: {Math.Max(0, available.Value)} days available.");
         }
 
         if (errors.Count > 0) throw new LeaveRuleException(errors);
 
-        var saved = new LeaveRequest
-        {
-            EmployeeId = employee!.Id,
-            StartDate = from,
-            EndDate = to,
-            Type = request.Type!.Value,
-            Reason = reason,
-            WorkingDays = workingDays,
-            Status = LeaveStatus.Pending,
-            CreatedAt = time.GetUtcNow().UtcDateTime,
-        };
-        db.LeaveRequests.Add(saved);
-        await db.SaveChangesAsync(cancellationToken);
-        return saved.ToDto(employee.Name);
+        return new ValidRequest(employee!, from, to, reason, workingDays, available);
     }
 }
