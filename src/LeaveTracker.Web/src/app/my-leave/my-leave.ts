@@ -1,15 +1,16 @@
 import { DatePipe } from '@angular/common';
-import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Subscription, forkJoin } from 'rxjs';
 import { Balance, LeaveRequest, LeaveType } from '../core/api.models';
 import { CurrentUserService } from '../core/current-user.service';
 import { LeaveApiService } from '../core/leave-api.service';
 import { problemMessages } from '../core/problem-messages';
+import { Copilot } from './copilot/copilot';
 
 @Component({
   selector: 'app-my-leave',
-  imports: [ReactiveFormsModule, DatePipe],
+  imports: [ReactiveFormsModule, DatePipe, Copilot],
   templateUrl: './my-leave.html',
   styleUrl: './my-leave.css',
 })
@@ -18,6 +19,7 @@ export class MyLeave {
   private readonly user = inject(CurrentUserService);
   private loading?: Subscription;
 
+  protected readonly employeeId = computed(() => this.user.current()?.id);
   protected readonly balance = signal<Balance | null>(null);
   protected readonly requests = signal<LeaveRequest[]>([]);
   protected readonly errors = signal<string[]>([]);
@@ -42,6 +44,12 @@ export class MyLeave {
         if (id !== undefined) this.load(id);
       });
     });
+  }
+
+  /** Shows what the Copilot's Confirm button has just added. */
+  protected reload(): void {
+    const id = this.employeeId();
+    if (id !== undefined) this.load(id);
   }
 
   protected submit(): void {

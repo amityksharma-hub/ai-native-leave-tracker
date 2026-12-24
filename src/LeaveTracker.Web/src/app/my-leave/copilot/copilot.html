@@ -1,0 +1,65 @@
+<section class="card">
+  <h2>Leave Copilot</h2>
+
+  <div class="log" #log aria-live="polite">
+    @if (!lines().length) {
+      <p class="hint">Ask “How much leave do I have?” or “I want next Friday off”.</p>
+    }
+    @for (line of lines(); track $index) {
+      <div class="line" [class.mine]="line.role === 'user'">
+        @for (block of line.blocks; track $index) {
+          @if (block.list) {
+            <ul>
+              @for (row of block.lines; track $index) {
+                <li>@for (part of row; track $index) {@if (part.bold) {<strong>{{ part.text }}</strong>} @else {<span>{{ part.text }}</span>}}</li>
+              }
+            </ul>
+          } @else {
+            @for (row of block.lines; track $index) {
+              <p>@for (part of row; track $index) {@if (part.bold) {<strong>{{ part.text }}</strong>} @else {<span>{{ part.text }}</span>}}</p>
+            }
+          }
+        }
+      </div>
+    }
+
+    @if (draft(); as d) {
+      <div class="draft">
+        <p><strong>Draft – not sent yet</strong></p>
+        <dl>
+          <dt>Type</dt><dd>{{ d.type }}</dd>
+          <dt>From</dt><dd>{{ d.startDate | date: 'EEEE d MMMM y' }}</dd>
+          <dt>To</dt><dd>{{ d.endDate | date: 'EEEE d MMMM y' }}</dd>
+          <dt>Working days</dt><dd>{{ d.workingDays }}</dd>
+          @if (d.availableAfter !== null) {
+            <dt>Left to request after this</dt><dd>{{ d.availableAfter }}</dd>
+          }
+          @if (d.reason) {
+            <dt>Reason</dt><dd>{{ d.reason }}</dd>
+          }
+        </dl>
+        <button type="button" (click)="confirm()" [disabled]="confirming()">Confirm</button>
+        <button type="button" class="secondary" (click)="cancel()" [disabled]="confirming()">Cancel</button>
+      </div>
+    }
+
+    @if (replying()) {
+      <p class="hint" role="status">Copilot is replying…</p>
+    }
+  </div>
+
+  @if (errors().length) {
+    <ul class="errors" role="alert">
+      @for (error of errors(); track error) {
+        <li>{{ error }}</li>
+      }
+    </ul>
+  }
+
+  <form (submit)="$event.preventDefault(); send()">
+    <textarea [formControl]="message" (keydown.enter)="enter($event)" maxlength="1000" rows="2"
+      aria-label="Message to the Copilot" placeholder="Type a message"></textarea>
+    <button type="submit" [disabled]="replying() || confirming()">Send</button>
+  </form>
+  <small class="hint">Messages and your leave figures are sent to an AI service.</small>
+</section>

@@ -1,9 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
+import { AgentApiService } from '../core/agent-api.service';
 import { LeaveRequest } from '../core/api.models';
 import { CurrentUserService } from '../core/current-user.service';
 import { LeaveApiService } from '../core/leave-api.service';
+import { Copilot } from './copilot/copilot';
 import { MyLeave } from './my-leave';
 
 const request = (over: Partial<LeaveRequest>): LeaveRequest => ({
@@ -24,7 +27,7 @@ describe('MyLeave', () => {
       request({ id: 2, status: 'Pending' }),
       request({ id: 1, status: 'Rejected', managerComment: 'Release week' }),
     ]));
-    TestBed.configureTestingModule({ providers: [{ provide: LeaveApiService, useValue: api }] });
+    TestBed.configureTestingModule({ providers: [{ provide: LeaveApiService, useValue: api }, { provide: AgentApiService, useValue: {} }] });
     TestBed.inject(CurrentUserService).current.set({ id: 2, name: 'Alice', managerId: 1, isManager: false });
     fixture = TestBed.createComponent(MyLeave);
     page = fixture.nativeElement;
@@ -40,7 +43,7 @@ describe('MyLeave', () => {
   async function submitForm() {
     fill('startDate', '2027-04-05');
     fill('endDate', '2027-04-06');
-    page.querySelector('form')!.dispatchEvent(new Event('submit'));
+    page.querySelector('[formControlName="startDate"]')!.closest('form')!.dispatchEvent(new Event('submit'));
     await fixture.whenStable();
   }
 
@@ -80,5 +83,13 @@ describe('MyLeave', () => {
     expect(api.getBalance).toHaveBeenCalledTimes(2);
     expect(api.getRequests).toHaveBeenCalledTimes(2);
     expect(page.querySelector<HTMLInputElement>('[formControlName="startDate"]')!.value).toBe('');
+  });
+
+  it('reloads when the Copilot has sent a request', async () => {
+    fixture.debugElement.query(By.directive(Copilot)).componentInstance.submitted.emit();
+    await fixture.whenStable();
+
+    expect(api.getBalance).toHaveBeenCalledTimes(2);
+    expect(api.getRequests).toHaveBeenCalledTimes(2);
   });
 });

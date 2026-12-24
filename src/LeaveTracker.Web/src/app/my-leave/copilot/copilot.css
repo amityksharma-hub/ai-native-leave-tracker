@@ -1,0 +1,14 @@
+.log { max-height: 22rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.75rem; }
+.line { background: #eef2f6; border-radius: 10px; padding: 0.4rem 0.75rem; align-self: flex-start; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.line.mine { background: var(--accent); color: #fff; align-self: flex-end; }
+.line p, .line ul { margin: 0.15rem 0; white-space: normal; }
+.line.mine p { white-space: pre-wrap; }
+.draft { border: 2px dashed var(--accent); border-radius: 10px; padding: 0.5rem 1rem 0.75rem; }
+.draft p { margin: 0.25rem 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0.5rem 0 0.75rem; }
+dt { color: #5a6675; }
+dd { margin: 0; }
+.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); margin-left: 0.5rem; }
+form { display: flex; gap: 0.5rem; align-items: flex-end; }
+textarea { flex: 1; resize: vertical; }
+.hint { color: #5a6675; font-size: 0.85rem; margin: 0.25rem 0 0; }

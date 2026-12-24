@@ -5,6 +5,10 @@
   </section>
 }
 
+@if (employeeId(); as id) {
+  <app-copilot [employeeId]="id" (submitted)="reload()" />
+}
+
 <section class="card">
   <h2>Request leave</h2>
 

@@ -31,10 +31,10 @@ API = `src/LeaveTracker.Api`, Tests = `tests/LeaveTracker.Tests`, UI = `src/Leav
 
 **Independent test**: ask, see a draft, Confirm, and one Pending row appears.
 
-- [ ] T012 [US1] Specs for the API service, safe formatting and panel in UI/core and UI/my-leave/copilot
-- [ ] T013 [US1] UI/core/agent-api.service.ts
-- [ ] T014 [US2] Panel with draft card, Confirm and Cancel in UI/my-leave/copilot
-- [ ] T015 [US2] Add the panel to UI/my-leave and reload after Confirm; browser check
+- [X] T012 [US1] Specs for the API service, safe formatting and panel in UI/core and UI/my-leave/copilot
+- [X] T013 [US1] UI/core/agent-api.service.ts
+- [X] T014 [US2] Panel with draft card, Confirm and Cancel in UI/my-leave/copilot
+- [X] T015 [US2] Add the panel to UI/my-leave and reload after Confirm; browser check
 
 ## Phase 5: Live check and polish
 
