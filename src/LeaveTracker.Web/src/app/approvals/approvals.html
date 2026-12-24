@@ -1,0 +1,48 @@
+<h2>Pending requests</h2>
+
+@if (errors().length) {
+  <ul class="errors" role="alert">
+    @for (message of errors(); track message) {
+      <li>{{ message }}</li>
+    }
+  </ul>
+}
+
+@if (pending(); as rows) {
+  @for (r of rows; track r.id) {
+    <article class="card">
+      <header>
+        <h3>{{ r.employeeName }}</h3>
+        <span class="balance">Balance: {{ r.remainingBalance }}</span>
+      </header>
+      <p>
+        {{ r.startDate | date: 'd MMM y' }} – {{ r.endDate | date: 'd MMM y' }} ·
+        {{ r.type }} · {{ r.workingDays }} working {{ r.workingDays === 1 ? 'day' : 'days' }}
+      </p>
+      @if (r.reason) {
+        <p class="reason">{{ r.reason }}</p>
+      }
+      @if (r.teamMembersOff > 0) {
+        <p class="warning">{{ teamWarning(r.teamMembersOff) }}</p>
+      }
+
+      @if (rowErrors()[r.id]?.length) {
+        <ul class="errors" role="alert">
+          @for (message of rowErrors()[r.id]; track message) {
+            <li>{{ message }}</li>
+          }
+        </ul>
+      }
+
+      <div class="actions">
+        <button type="button" [disabled]="busy() !== null" (click)="approve(r)">Approve</button>
+        <label>Comment (required to reject)
+          <textarea #comment maxlength="200" rows="1"></textarea>
+        </label>
+        <button type="button" class="secondary" [disabled]="busy() !== null" (click)="reject(r, comment.value)">Reject</button>
+      </div>
+    </article>
+  } @empty {
+    <p class="card">No pending requests.</p>
+  }
+}

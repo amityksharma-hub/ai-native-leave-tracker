@@ -83,9 +83,9 @@ US1 = request leave and see balance. US2 = approve or reject.
 
 **Independent test**: quickstart.md checks 8 to 10.
 
-- [ ] T049 [US2] Approvals spec in UI/approvals/approvals.spec.ts
-- [ ] T050 [US2] Approvals component in UI/approvals (list, warning, approve, reject, per-row errors)
-- [ ] T051 [US2] Run UI/ tests, build, and browser checks 8 to 10
+- [X] T049 [US2] Approvals spec in UI/approvals/approvals.spec.ts
+- [X] T050 [US2] Approvals component in UI/approvals (list, warning, approve, reject, per-row errors)
+- [X] T051 [US2] Run UI/ tests, build, and browser checks 8 to 10
 
 ## Phase 7: Polish
 

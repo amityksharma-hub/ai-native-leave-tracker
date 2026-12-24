@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, untracked } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { CurrentUserService } from './core/current-user.service';
 
@@ -14,10 +14,15 @@ export class App {
 
   constructor() {
     this.user.load();
+
+    // Employees only see My leave and the manager only Approvals, however the page was opened.
+    effect(() => {
+      const user = this.user.current();
+      if (user) untracked(() => this.router.navigate([user.isManager ? '/approvals' : '/my-leave']));
+    });
   }
 
   protected select(id: string): void {
     this.user.select(Number(id));
-    this.router.navigate([this.user.isManager() ? '/approvals' : '/my-leave']);
   }
 }

@@ -1,0 +1,8 @@
+article header { display: flex; justify-content: space-between; align-items: baseline; }
+h3 { margin: 0; }
+.balance { font-weight: 600; color: var(--accent); }
+.reason { color: #56616f; }
+.warning { background: #fff4ce; border-radius: 6px; padding: 0.4rem 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.actions label { flex: 1; min-width: 12rem; }
+button.secondary { background: #fff; color: #8a1c12; border: 1px solid #8a1c12; }
